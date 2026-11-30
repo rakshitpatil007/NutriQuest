@@ -18,6 +18,7 @@ async function initializeDatabase() {
     password: env.db.password,
     multipleStatements: true,
     timezone: 'Z',
+      ssl: process.env.DB_SSL === 'true' ? { minVersion: 'TLSv1.2', rejectUnauthorized: true } : undefined,
   });
 
   try {
